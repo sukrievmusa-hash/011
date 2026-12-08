@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Потолки CRM</title>
+<meta name="theme-color" content="#111b21">
+<style>
+:root{
+  --bg:#0b141a;
+  --surface:#111b21;
+  --surface-2:#202c33;
+  --ink:#e9edef;
+  --mute:#8696a0;
+  --line:#222e35;
+  --accent:#00a884;
+  --accent-ink:#062820;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --ok:#00a884;
+  --wa-bg:#0b141a;
+  --wa-in:#202c33;
+  --wa-out:#005c4b;
+  --shadow:0 4px 16px rgba(0,0,0,.28);
+}
+[data-theme="wa-light"]{
+  --bg:#efeae2;
+  --surface:#ffffff;
+  --surface-2:#f0f2f5;
+  --ink:#111b21;
+  --mute:#667781;
+  --line:#e9edef;
+  --accent:#008069;
+  --accent-ink:#ffffff;
+  --warn:#c26d00;
+  --danger:#dc2626;
+  --ok:#008069;
+  --wa-bg:#efeae2;
+  --wa-in:#ffffff;
+  --wa-out:#d9fdd3;
+  --shadow:0 2px 8px rgba(17,27,33,.08);
+}
+[data-theme="neutral"]{
+  --bg:#f4f4f2;
+  --surface:#ffffff;
+  --surface-2:#ecece9;
+  --ink:#141517;
+  --mute:#6b7078;
+  --line:#e2e3df;
+  --accent:#141517;
+  --accent-ink:#ffffff;
+  --warn:#b45309;
+  --danger:#dc2626;
+  --ok:#15803d;
+  --wa-bg:#efeae2;
+  --wa-in:#ffffff;
+  --wa-out:#d9fdd3;
+  --shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.015em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* App Shell */
+.app{
+  min-height:100dvh;
+  max-width:560px;
+  margin:0 auto;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.brand{font-size:18px;font-weight:700}
+
+.th-switch{
+  display:inline-flex;
+  background:var(--surface-2);
+  padding:2px;
+  border-radius:999px;
+  border:1px solid var(--line);
+}
+.th-switch button{
+  border:0;
+  background:transparent;
+  color:var(--mute);
+  font-size:12px;
+  font-weight:600;
+  padding:5px 9px;
+  border-radius:999px;
+}
+.th-switch button.on{
+  background:var(--accent);
+  color:var(--accent-ink);
+}
+
+/* Now Strip */
+.now-strip{
+  padding:10px 12px 2px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+.now-pill{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 10px;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  box-shadow:var(--shadow);
+}
+.now-pill span:first-child{
+  font-size:12.5px;
+  font-weight:700;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.now-pill .n{
+  font-size:12px;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--surface-2);
+  flex:none;
+}
+.now-pill.p-warn .n{background:rgba(245,158,11,.2);color:var(--warn)}
+.now-pill.p-danger .n{background:rgba(239,68,68,.2);color:var(--danger)}
+.now-pill.p-ok .n{background:rgba(0,168,132,.2);color:var(--ok)}
+
+.section-bar{
+  padding:10px 14px 4px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.section-bar h1{font-size:20px}
+
+.urgent-btn{
+  min-height:36px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  box-shadow:var(--shadow);
+}
+.urgent-btn.active{
+  background:var(--warn);
+  border-color:var(--warn);
+  color:#111b21;
+}
+.urgent-btn .cnt{
+  background:rgba(128,128,128,.22);
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+}
+
+.group-title{
+  padding:10px 16px 4px;
+  font-size:11.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--mute);
+}
+
+.list{
+  padding:4px 12px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.item{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  box-shadow:var(--shadow);
+}
+.item.act-warn{border-left:4px solid var(--warn)}
+.item.act-danger{border-left:4px solid var(--danger)}
+.item.act-ok{border-left:4px solid var(--ok)}
+
+.item-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  cursor:pointer;
+}
+.action-head{
+  font-size:15.5px;
+  font-weight:800;
+  line-height:1.28;
+}
+.action-head.warn{color:var(--warn)}
+.action-head.danger{color:var(--danger)}
+.action-head.ok{color:var(--ok)}
+.action-head.muted{color:var(--ink)}
+
+.badge{
+  flex:none;
+  font-size:11.5px;
+  font-weight:800;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--surface-2);
+  color:var(--mute);
+  white-space:nowrap;
+}
+.badge.warn{background:rgba(245,158,11,.16);color:var(--warn)}
+.badge.danger{background:rgba(239,68,68,.16);color:var(--danger)}
+.badge.ok{background:rgba(0,168,132,.16);color:var(--ok)}
+
+.client-row{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  cursor:pointer;
+}
+.ava{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--surface-2);
+  color:var(--ink);
+  font-weight:700;
+  font-size:14px;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.client-sub{
+  font-size:13px;
+  color:var(--mute);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.item-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-top:2px;
+}
+.foot-note{
+  font-size:12.5px;
+  color:var(--mute);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.acts{display:flex;gap:6px;flex:none}
+
+.btn{
+  min-height:36px;
+  padding:6px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-decoration:none;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#111b21}
+
+.empty{
+  margin:14px 12px;
+  padding:32px 18px;
+  text-align:center;
+  background:var(--surface);
+  border:1px dashed var(--line);
+  border-radius:14px;
+  color:var(--mute);
+  font-size:14px;
+}
+
+/* AI Circle Button above dock */
+.ai-fab{
+  position:fixed;
+  right:16px;
+  bottom:calc(74px + env(safe-area-inset-bottom));
+  z-index:28;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:0;
+  background:var(--accent);
+  color:var(--accent-ink);
+  font-weight:800;
+  font-size:14px;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
+  display:grid;
+  place-items:center;
+}
+
+/* Bottom Tabs */
+.dock{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:25;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.dock-inner{
+  max-width:560px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;
+}
+.dock button{
+  min-height:48px;
+  border:0;
+  background:transparent;
+  color:var(--mute);
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.dock button.on{
+  background:var(--surface-2);
+  color:var(--ink);
+}
+.dock .b{
+  font-size:11.5px;
+  padding:1px 6px;
+  border-radius:999px;
+  background:rgba(128,128,128,.2);
+}
+.dock button.on .b{
+  background:var(--accent);
+  color:var(--accent-ink);
+}
+
+/* WhatsApp Chat Screen */
+.wa{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  max-width:560px;
+  margin:0 auto;
+  background:var(--wa-bg);
+  display:flex;
+  flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .2s ease;
+}
+.wa.open{transform:translateX(0)}
+
+.wa-hd{
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px 6px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+}
+.wa-back{
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  min-height:38px;
+  padding:0 6px;
+  font-size:18px;
+  font-weight:700;
+}
+.wa-info{flex:1;min-width:0}
+.wa-info h2{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-info small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.wa-task{
+  background:var(--surface-2);
+  border-bottom:1px solid var(--line);
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex:none;
+}
+
+.wa-bar{
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  padding:8px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  font-weight:600;
+  flex:none;
+}
+
+.wa-card{
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  padding:8px 12px;
+  font-size:13px;
+  flex:none;
+}
+.wa-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  cursor:pointer;
+}
+.wa-card-sum{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-card-act{color:var(--accent);font-weight:700;font-size:12.5px;flex:none}
+.wa-drawer{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:8px;
+}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.grid3 button{
+  min-height:34px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  font-size:12px;
+  font-weight:700;
+}
+.grid3 button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row-flex{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row-flex input[type="date"],.row-flex input[type="text"]{
+  flex:1;
+  min-width:120px;
+  min-height:34px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  padding:4px 9px;
+  font-size:13px;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+
+.wa-msgs{
+  flex:1;
+  overflow-y:auto;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.bub{
+  max-width:82%;
+  padding:7px 10px;
+  border-radius:10px;
+  font-size:14.5px;
+  line-height:1.38;
+  word-break:break-word;
+  white-space:pre-wrap;
+}
+.bub.in{align-self:flex-start;background:var(--wa-in);border-top-left-radius:2px}
+.bub.out{align-self:flex-end;background:var(--wa-out);border-top-right-radius:2px}
+.bub-who{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.bub-t{font-size:11px;color:var(--mute);margin-left:8px;float:right;margin-top:4px}
+
+.wa-send-row{
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  flex:none;
+}
+.wa-send-row textarea{
+  flex:1;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  border-radius:20px;
+  padding:8px 13px;
+  resize:none;
+  min-height:38px;
+  max-height:105px;
+  font-size:15px;
+}
+.wa-send-row textarea:focus{outline:none}
+.send-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:0;
+  background:var(--accent);
+  color:var(--accent-ink);
+  font-weight:700;
+  font-size:16px;
+  flex:none;
+}
+
+/* Toast with Undo */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(74px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:80;
+  background:#1c2127;
+  color:#fff;
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.toast button{
+  border:0;
+  background:rgba(255,255,255,.16);
+  color:#5eead4;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">Потолки CRM</div>
+    <div class="th-switch" id="themeSwitch">
+      <button type="button" data-th="wa-dark" class="on">WA Тёмн.</button>
+      <button type="button" data-th="wa-light">WA Светл.</button>
+      <button type="button" data-th="neutral">Нейтр.</button>
+    </div>
+  </header>
+
+  <div class="now-strip" id="nowStrip">
+    <button type="button" class="now-pill p-warn" data-jump="bot">
+      <span>Подсказать</span>
+      <span class="n num" id="now-bot">0</span>
+    </button>
+    <button type="button" class="now-pill p-danger" data-jump="remind">
+      <span>Напомнить</span>
+      <span class="n num" id="now-remind">0</span>
+    </button>
+    <button type="button" class="now-pill p-ok" data-jump="measure">
+      <span>Пойти</span>
+      <span class="n num" id="now-measure">0</span>
+    </button>
+  </div>
+
+  <div class="section-bar">
+    <h1 id="secTitle">Бот</h1>
+    <button type="button" class="urgent-btn" id="urgentBtn">
+      <span id="urgentLabel">Только подсказать</span>
+      <span class="cnt num" id="urgentCount">0</span>
+    </button>
+  </div>
+
+  <div id="content"></div>
+</div>
+
+<!-- AI Circle Button -->
+<button type="button" class="ai-fab" id="aiFab" aria-label="ИИ-аналитик">ИИ</button>
+
+<!-- 3 Bottom Tabs -->
+<nav class="dock">
+  <div class="dock-inner" id="dock">
+    <button type="button" data-tab="bot" class="on">Бот <span class="b num" id="cnt-bot">0</span></button>
+    <button type="button" data-tab="remind">Напомнить <span class="b num" id="cnt-remind">0</span></button>
+    <button type="button" data-tab="measure">Замер <span class="b num" id="cnt-measure">0</span></button>
+  </div>
+</nav>
+
+<!-- WhatsApp Screen (Client or AI) -->
+<section class="wa" id="waScreen">
+  <header class="wa-hd">
+    <button type="button" class="wa-back" id="waBack" aria-label="Назад">←</button>
+    <div class="ava" id="waAva">А</div>
+    <div class="wa-info">
+      <h2 id="waTitle">Клиент</h2>
+      <small id="waSub">данные клиента</small>
+    </div>
+    <a class="btn hidden" id="waCall">Звонок</a>
+  </header>
+
+  <div class="wa-task" id="waTask"></div>
+  <div class="wa-bar" id="waBar"></div>
+
+  <div class="wa-card" id="waCard">
+    <div class="wa-card-head" id="waCardToggle">
+      <div class="wa-card-sum" id="waSum">43 м² · Орбита-3 · 128 000 ₸</div>
+      <div class="wa-card-act" id="waCardArrow">Этап и дата ▾</div>
+    </div>
+    <div class="wa-drawer hidden" id="waDrawer">
+      <div class="grid3" id="stageGrid">
+        <button type="button" data-st="bot">Бот</button>
+        <button type="button" data-st="remind">Напомнить</button>
+        <button type="button" data-st="measure">Замер</button>
+      </div>
+      <div class="row-flex">
+        <button type="button" class="btn" data-days="0">Сегодня</button>
+        <button type="button" class="btn" data-days="1">Завтра</button>
+        <button type="button" class="btn" data-days="3">+3 дня</button>
+        <input type="date" id="waDate">
+      </div>
+      <div class="row-flex">
+        <input type="text" id="waNote" placeholder="Суть задачи или заметка">
+        <button type="button" class="btn primary" id="saveNoteBtn">Ок</button>
+      </div>
+      <div class="grid2">
+        <button type="button" class="btn" id="dealBtn">В договор</button>
+        <button type="button" class="btn" id="lostBtn">Отказ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wa-msgs" id="waMsgs"></div>
+
+  <form class="wa-send-row" id="waForm">
+    <textarea id="waInput" rows="1" placeholder="Сообщение"></textarea>
+    <button type="button" class="btn" id="micBtn" aria-label="Голос">Микро</button>
+    <button type="submit" class="send-btn" aria-label="Отправить">➤</button>
+  </form>
+</section>
+
+<div class="toast hidden" id="toast">
+  <span id="toastMsg"></span>
+  <button type="button" id="toastUndo" class="hidden">Отменить</button>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const addDays = (d = 0) => new Date(Date.now() + 5 * 3600e3 + d * 86400e3).toISOString().slice(0, 10);
+  const today = () => addDays(0);
+
+  function fmtDate(iso) {
+    if (!iso) return 'Без даты';
+    const t = today(), tm = addDays(1);
+    if (iso < t) return 'Просрочено';
+    if (iso === t) return 'Сегодня';
+    if (iso === tm) return 'Завтра';
+    const dt = new Date(iso + 'T12:00:00');
+    return Number.isNaN(dt.getTime()) ? iso : dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return '';
+    const dt = new Date(iso);
+    return Number.isNaN(dt.getTime()) ? '' : dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  const CLIENTS = [
+    {
+      id: 1,
+      name: 'Асель Нурланова',
+      phone: '+7 707 412 88 90',
+      district: 'Орбита-3',
+      address: 'д. 14, кв. 42',
+      area: '43 м²',
+      sum: '128 000 ₸',
+      bucket: 'bot',
+      botOn: true,
+      urgent: true,
+      nextDate: today(),
+      timeSlot: '',
+      master: '',
+      note: 'Теневой профиль и треки'
+    },
+    {
+      id: 2,
+      name: 'Тимур Касымов',
+      phone: '+7 701 890 12 34',
+      district: 'Бостандыкский',
+      address: 'ЖК Алма Сити',
+      area: '28 м²',
+      sum: '74 000 ₸',
+      bucket: 'bot',
+      botOn: true,
+      urgent: false,
+      nextDate: addDays(1),
+      timeSlot: '',
+      master: '',
+      note: 'Уточняет адрес на субботу'
+    },
+    {
+      id: 3,
+      name: 'Марат Бекетов',
+      phone: '+7 777 321 55 10',
+      district: 'Медеуский',
+      address: 'ул. Достык, 108',
+      area: '54 м²',
+      sum: '145 000 ₸',
+      bucket: 'remind',
+      botOn: false,
+      urgent: true,
+      nextDate: today(),
+      timeSlot: '',
+      master: '',
+      note: 'Ждёт зарплату 8 числа, сатин'
+    },
+    {
+      id: 4,
+      name: 'Елена Сафонова',
+      phone: '+7 705 644 19 02',
+      district: 'Ауэзовский',
+      address: 'мкр. Мамыр-4',
+      area: '19 м²',
+      sum: '62 000 ₸',
+      bucket: 'remind',
+      botOn: true,
+      urgent: false,
+      nextDate: addDays(2),
+      timeSlot: '',
+      master: '',
+      note: 'Цвет парящего профиля'
+    },
+    {
+      id: 5,
+      name: 'Руслан Ахметов',
+      phone: '+7 747 510 77 61',
+      district: 'Наурызбайский',
+      address: 'ЖК Акварель, 5 под.',
+      area: '62 м²',
+      sum: '175 000 ₸',
+      bucket: 'measure',
+      botOn: false,
+      urgent: true,
+      nextDate: today(),
+      timeSlot: '18:30',
+      master: 'Ерлан',
+      note: 'Домофон 145, световые линии'
+    },
+    {
+      id: 6,
+      name: 'Айгуль Серикова',
+      phone: '+7 702 918 40 25',
+      district: 'Алмалинский',
+      address: 'ул. Толе би, 189',
+      area: '35 м²',
+      sum: '96 000 ₸',
+      bucket: 'measure',
+      botOn: false,
+      urgent: false,
+      nextDate: addDays(1),
+      timeSlot: '14:30',
+      master: 'Ерлан',
+      note: 'Только после 14:00'
+    }
+  ];
+
+  const CHATS = {
+    1: [{ who: 'in', label: 'Клиент', text: 'А если короб по периметру и треки встраиваемые, сколько выйдет?', time: '16:33' }],
+    2: [{ who: 'out', label: 'Бот', text: 'Записал 28 м², матовый белый. Подскажите адрес для замера.', time: '16:18' }],
+    3: [{ who: 'in', label: 'Клиент', text: 'Давайте созвонимся 8-го числа по расчёту.', time: 'вчера' }],
+    4: [{ who: 'out', label: 'Бот', text: 'Напомню вам через пару дней по парящему профилю.', time: 'вчера' }],
+    5: [{ who: 'out', label: 'Вы', text: 'Замер сегодня в 18:30, мастер Ерлан привезёт образцы.', time: '14:10' }],
+    6: [{ who: 'in', label: 'Клиент', text: 'Завтра в 14:30 буду дома.', time: '12:05' }]
+  };
+
+  const AI_LOG = [
+    {
+      who: 'out',
+      label: 'ИИ-аналитик',
+      text: 'Сводка по базе: 6 активных клиентов · 2 замера (1 сегодня в 18:30) · 2 напоминания (1 сегодня) · 14 продаж за месяц на 1 840 000 ₸.',
+      time: fmtTime(new Date().toISOString())
+    }
+  ];
+
+  let tab = 'bot';
+  let urgentOnly = false;
+  let mode = null;
+  let currentId = null;
+  let drawerOpen = false;
+  let undoFn = null;
+
+  const digits = c => (c.phone || '').replace(/\D/g, '');
+  const addr = c => [c.district, c.address].filter(Boolean).join(', ');
+  const init = c => (c.name || 'К')[0].toUpperCase();
+
+  function isNowTask(c) {
+    if (c.bucket === 'bot') return Boolean(c.urgent || !c.botOn);
+    if (c.bucket === 'remind') return Boolean(c.nextDate && c.nextDate <= today());
+    if (c.bucket === 'measure') return Boolean(c.nextDate && c.nextDate <= today());
+    return false;
+  }
+
+  function taskHeadline(c) {
+    if (c.bucket === 'bot') {
+      const needHelp = Boolean(c.urgent || !c.botOn);
+      const prefix = needHelp ? 'ПОДСКАЗАТЬ БОТУ' : 'БОТ ВЕДЁТ';
+      return {
+        text: `${prefix}${c.note ? ' · ' + c.note : ''}`,
+        tone: needHelp ? 'warn' : 'muted',
+        badge: needHelp ? 'Ответить' : 'Авто'
+      };
+    }
+    if (c.bucket === 'remind') {
+      const d = fmtDate(c.nextDate);
+      const isOver = c.nextDate && c.nextDate < today();
+      const isToday = c.nextDate && c.nextDate === today();
+      const when = isOver ? 'ПРОСРОЧЕНО' : isToday ? 'НАПОМНИТЬ СЕГОДНЯ' : `НАПОМНИТЬ · ${d.toUpperCase()}`;
+      return {
+        text: `${when}${c.note ? ' · ' + c.note : ''}`,
+        tone: isOver ? 'danger' : isToday ? 'warn' : 'muted',
+        badge: d
+      };
+    }
+    const whenDay = c.nextDate === today() ? 'ПОЙТИ СЕГОДНЯ' : `ЗАМЕР · ${fmtDate(c.nextDate).toUpperCase()}`;
+    const timeStr = c.timeSlot ? ` В ${c.timeSlot}` : '';
+    const placeStr = addr(c) ? ` · ${addr(c)}` : '';
+    return {
+      text: `${whenDay}${timeStr}${placeStr}`,
+      tone: c.nextDate && c.nextDate <= today() ? 'ok' : 'muted',
+      badge: c.timeSlot || fmtDate(c.nextDate)
+    };
+  }
+
+  function toast(msg, onUndo = null) {
+    const box = $('#toast');
+    $('#toastMsg').textContent = msg;
+    undoFn = onUndo;
+    $('#toastUndo').classList.toggle('hidden', !onUndo);
+    box.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => {
+      box.classList.add('hidden');
+      undoFn = null;
+    }, 4500);
+  }
+
+  $('#toastUndo').onclick = () => {
+    if (!undoFn) return;
+    const fn = undoFn;
+    undoFn = null;
+    $('#toast').classList.add('hidden');
+    fn();
+  };
+
+  function mutateClient(id, patch, label) {
+    const idx = CLIENTS.findIndex(x => x.id === id);
+    if (idx === -1) return;
+    const prev = { ...CLIENTS[idx] };
+    CLIENTS[idx] = { ...prev, ...patch };
+    render();
+    if (mode === 'client' && currentId === id) openClientChat(id, false);
+    if (label) {
+      toast(label, () => {
+        CLIENTS[idx] = prev;
+        render();
+        if (mode === 'client' && currentId === id) openClientChat(id, false);
+      });
+    }
+  }
+
+  function setTab(nextTab, onlyUrgent = false) {
+    tab = nextTab;
+    urgentOnly = onlyUrgent;
+    $('#dock').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    render();
+  }
+
+  function render() {
+    const active = CLIENTS.filter(c => !['deal', 'lost'].includes(c.bucket));
+    const bList = active.filter(c => c.bucket === 'bot');
+    const rList = active.filter(c => c.bucket === 'remind');
+    const mList = active.filter(c => c.bucket === 'measure');
+
+    const bNow = bList.filter(isNowTask);
+    const rNow = rList.filter(isNowTask);
+    const mNow = mList.filter(isNowTask);
+
+    $('#now-bot').textContent = bNow.length;
+    $('#now-remind').textContent = rNow.length;
+    $('#now-measure').textContent = mNow.length;
+
+    $('#cnt-bot').textContent = bList.length;
+    $('#cnt-remind').textContent = rList.length;
+    $('#cnt-measure').textContent = mList.length;
+
+    const metaByTab = {
+      bot: ['Бот', 'Только подсказать'],
+      remind: ['Напомнить', 'Напомнить сегодня'],
+      measure: ['Замер', 'Пойти сегодня']
+    };
+    $('#secTitle').textContent = metaByTab[tab][0];
+    $('#urgentLabel').textContent = metaByTab[tab][1];
+
+    const baseList = tab === 'bot' ? bList : tab === 'remind' ? rList : mList;
+    const urgList = baseList.filter(isNowTask);
+    $('#urgentCount').textContent = urgList.length;
+    $('#urgentBtn').classList.toggle('active', urgentOnly);
+
+    const shown = urgentOnly ? urgList : baseList;
+    if (!shown.length) {
+      $('#content').innerHTML = `<div class="empty">Нет задач в этом списке</div>`;
+      return;
+    }
+
+    const renderCard = c => {
+      const h = taskHeadline(c);
+      const borderCls = h.tone === 'danger' ? 'act-danger' : h.tone === 'warn' ? 'act-warn' : h.tone === 'ok' ? 'act-ok' : '';
+      let actionBtn = '';
+      if (c.bucket === 'bot') {
+        actionBtn = `<button type="button" class="btn primary" data-take="${c.id}">Подсказать</button>`;
+      } else if (c.bucket === 'remind') {
+        actionBtn = `
+          <button type="button" class="btn" data-plus1="${c.id}">+1 день</button>
+          <button type="button" class="btn primary" data-open="${c.id}">Напомнить</button>
+        `;
+      } else {
+        actionBtn = `
+          ${digits(c).length >= 10 ? `<a class="btn" href="tel:+${digits(c)}">Позвонить</a>` : ''}
+          <button type="button" class="btn primary" data-open="${c.id}">Чат</button>
+        `;
+      }
+
+      const rightInfo = c.bucket === 'measure'
+        ? (c.master ? `Мастер: ${esc(c.master)}${c.note ? ' · ' + esc(c.note) : ''}` : esc(c.note || ''))
+        : esc(c.phone);
+
+      return `
+        <div class="item ${borderCls}">
+          <div class="item-top" data-open="${c.id}">
+            <div class="action-head ${h.tone}">${esc(h.text)}</div>
+            <span class="badge ${h.tone}">${esc(h.badge)}</span>
+          </div>
+          <div class="client-row" data-open="${c.id}">
+            <div class="ava">${esc(init(c))}</div>
+            <div class="client-sub">${esc(c.name)} · ${esc(c.area)} · ${esc(c.sum)}</div>
+          </div>
+          <div class="item-foot">
+            <span class="foot-note">${rightInfo}</span>
+            <div class="acts">${actionBtn}</div>
+          </div>
+        </div>
+      `;
+    };
+
+    if (tab === 'remind') {
+      const due = shown.filter(c => c.nextDate && c.nextDate <= today());
+      const later = shown.filter(c => !c.nextDate || c.nextDate > today());
+      let html = '';
+      if (due.length) html += `<div class="group-title">Сегодня и просрочено</div><div class="list">${due.map(renderCard).join('')}</div>`;
+      if (later.length) html += `<div class="group-title">Запланировано</div><div class="list">${later.map(renderCard).join('')}</div>`;
+      $('#content').innerHTML = html;
+      return;
+    }
+
+    $('#content').innerHTML = `<div class="list">${shown.map(renderCard).join('')}</div>`;
+  }
+
+  function renderMsgs(list) {
+    $('#waMsgs').innerHTML = list.map(m => `
+      <div class="bub ${m.who}">
+        <div class="bub-who">${esc(m.label)}</div>
+        <span>${esc(m.text)}</span>
+        <span class="bub-t num">${esc(m.time)}</span>
+      </div>
+    `).join('');
+    $('#waMsgs').scrollTop = $('#waMsgs').scrollHeight;
+  }
+
+  function openClientChat(id, takeover = false) {
+    const c = CLIENTS.find(x => x.id === id);
+    if (!c) return;
+    if (takeover && c.botOn) {
+      c.botOn = false;
+      c.urgent = false;
+      render();
+    }
+    mode = 'client';
+    currentId = id;
+    drawerOpen = false;
+    $('#waDrawer').classList.add('hidden');
+    $('#waCard').classList.remove('hidden');
+    $('#micBtn').classList.add('hidden');
+
+    const h = taskHeadline(c);
+    $('#waTask').innerHTML = `<span>${esc(h.text)}</span><span class="badge ${h.tone}">${esc(h.badge)}</span>`;
+
+    $('#waAva').textContent = init(c);
+    $('#waTitle').textContent = c.name;
+    $('#waSub').textContent = `${c.phone} · ${c.area} · ${c.sum}`;
+
+    const ph = digits(c);
+    const call = $('#waCall');
+    if (ph.length >= 10) {
+      call.href = `tel:+${ph}`;
+      call.classList.remove('hidden');
+    } else {
+      call.classList.add('hidden');
+    }
+
+    $('#waBar').innerHTML = c.botOn
+      ? `<span>Бот активен</span><button type="button" class="btn warn" id="barTake">Перехватить</button>`
+      : `<span>Вы отвечаете</span><button type="button" class="btn" id="barBot">Вернуть бота</button>`;
+
+    if ($('#barTake')) {
+      $('#barTake').onclick = () => mutateClient(c.id, { botOn: false, urgent: false }, 'Диалог перехвачен');
+    }
+    if ($('#barBot')) {
+      $('#barBot').onclick = () => mutateClient(c.id, { botOn: true }, 'Бот включён');
+    }
+
+    $('#waSum').textContent = `${c.area} · ${addr(c)} · ${c.sum} · ${fmtDate(c.nextDate)}`;
+    $('#stageGrid').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.st === c.bucket));
+    $('#waDate').value = c.nextDate || '';
+    $('#waNote').value = c.note || '';
+
+    renderMsgs(CHATS[id] || []);
+    $('#waScreen').classList.add('open');
+  }
+
+  function openAiChat() {
+    mode = 'ai';
+    currentId = null;
+    $('#waCall').classList.add('hidden');
+    $('#waCard').classList.add('hidden');
+    $('#micBtn').classList.remove('hidden');
+    $('#waAva').textContent = 'ИИ';
+    $('#waTitle').textContent = 'ИИ по таблице и продажам';
+    $('#waSub').textContent = 'Вопросы голосом и текстом';
+    $('#waTask').innerHTML = `<span>Сводка по клиентам, замерам и продажам</span><span class="badge ok">ИИ</span>`;
+    $('#waBar').innerHTML = `<span>Готов ответить по записям таблицы</span>`;
+    renderMsgs(AI_LOG);
+    $('#waScreen').classList.add('open');
+  }
+
+  function closeWa() {
+    mode = null;
+    currentId = null;
+    $('#waScreen').classList.remove('open');
+  }
+
+  $('#nowStrip').onclick = e => {
+    const p = e.target.closest('button[data-jump]');
+    if (p) setTab(p.dataset.jump, true);
+  };
+
+  $('#dock').onclick = e => {
+    const b = e.target.closest('button[data-tab]');
+    if (b) setTab(b.dataset.tab, false);
+  };
+
+  $('#urgentBtn').onclick = () => {
+    urgentOnly = !urgentOnly;
+    render();
+  };
+
+  document.addEventListener('click', e => {
+    const take = e.target.closest('[data-take]');
+    if (take) {
+      openClientChat(+take.dataset.take, true);
+      return;
+    }
+    const plus1 = e.target.closest('[data-plus1]');
+    if (plus1) {
+      const id = +plus1.dataset.plus1;
+      const c = CLIENTS.find(x => x.id === id);
+      const base = c?.nextDate && c.nextDate > today() ? c.nextDate : today();
+      const next = new Date(new Date(base + 'T12:00:00').getTime() + 86400e3).toISOString().slice(0, 10);
+      mutateClient(id, { nextDate: next }, `Перенесено на ${fmtDate(next)}`);
+      return;
+    }
+    const open = e.target.closest('[data-open]');
+    if (open) {
+      openClientChat(+open.dataset.open, false);
+    }
+  });
+
+  $('#aiFab').onclick = openAiChat;
+  $('#waBack').onclick = closeWa;
+
+  $('#waCardToggle').onclick = () => {
+    drawerOpen = !drawerOpen;
+    $('#waDrawer').classList.toggle('hidden', !drawerOpen);
+    $('#waCardArrow').textContent = drawerOpen ? 'Свернуть ▴' : 'Этап и дата ▾';
+  };
+
+  $('#stageGrid').onclick = e => {
+    const b = e.target.closest('button[data-st]');
+    if (!b || mode !== 'client' || !currentId) return;
+    const st = b.dataset.st;
+    mutateClient(currentId, {
+      bucket: st,
+      botOn: st === 'bot',
+      nextDate: $('#waDate').value || (st === 'bot' ? '' : today())
+    }, 'Этап обновлён');
+  };
+
+  $('#waDrawer').onclick = e => {
+    const b = e.target.closest('button[data-days]');
+    if (!b || mode !== 'client' || !currentId) return;
+    const d = addDays(+b.dataset.days);
+    $('#waDate').value = d;
+    mutateClient(currentId, { nextDate: d }, `Дата: ${fmtDate(d)}`);
+  };
+
+  $('#waDate').onchange = e => {
+    if (mode !== 'client' || !currentId) return;
+    mutateClient(currentId, { nextDate: e.target.value || '' }, 'Дата сохранена');
+  };
+
+  $('#saveNoteBtn').onclick = () => {
+    if (mode !== 'client' || !currentId) return;
+    mutateClient(currentId, { note: $('#waNote').value.trim() }, 'Заметка сохранена');
+  };
+
+  $('#dealBtn').onclick = () => {
+    if (mode !== 'client' || !currentId) return;
+    const id = currentId;
+    closeWa();
+    mutateClient(id, { bucket: 'deal' }, 'Переведено в договор');
+  };
+
+  $('#lostBtn').onclick = () => {
+    if (mode !== 'client' || !currentId) return;
+    const id = currentId;
+    closeWa();
+    mutateClient(id, { bucket: 'lost' }, 'Закрыто в отказ');
+  };
+
+  $('#micBtn').onclick = () => {
+    if (mode !== 'ai') return;
+    const t = fmtTime(new Date().toISOString());
+    AI_LOG.push({ who: 'out', label: 'Голос', text: 'Кому подсказать, кому напомнить и куда пойти сегодня?', time: t });
+    const active = CLIENTS.filter(c => !['deal', 'lost'].includes(c.bucket) && isNowTask(c));
+    AI_LOG.push({
+      who: 'in',
+      label: 'ИИ-аналитик',
+      text: active.length
+        ? 'Сейчас нужно: ' + active.map(c => `${taskHeadline(c).text} (${c.name})`).join('; ') + '.'
+        : 'Срочных задач на сейчас нет.',
+      time: t
+    });
+    renderMsgs(AI_LOG);
+  };
+
+  $('#waForm').onsubmit = e => {
+    e.preventDefault();
+    const inp = $('#waInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const t = fmtTime(new Date().toISOString());
+    inp.value = '';
+    inp.style.height = 'auto';
+
+    if (mode === 'client' && currentId) {
+      const c = CLIENTS.find(x => x.id === currentId);
+      if (c && c.botOn) {
+        c.botOn = false;
+        c.urgent = false;
+        render();
+      }
+      CHATS[currentId] = CHATS[currentId] || [];
+      CHATS[currentId].push({ who: 'out', label: 'Вы', text: txt, time: t });
+      renderMsgs(CHATS[currentId]);
+    } else if (mode === 'ai') {
+      AI_LOG.push({ who: 'out', label: 'Вы', text: txt, time: t });
+      const active = CLIENTS.filter(c => !['deal', 'lost'].includes(c.bucket));
+      AI_LOG.push({
+        who: 'in',
+        label: 'ИИ-аналитик',
+        text: `Активных клиентов: ${active.length}. Подсказать боту: ${active.filter(c => c.bucket === 'bot' && isNowTask(c)).length}, напомнить сегодня: ${active.filter(c => c.bucket === 'remind' && isNowTask(c)).length}, пойти на замер: ${active.filter(c => c.bucket === 'measure' && isNowTask(c)).length}.`,
+        time: t
+      });
+      renderMsgs(AI_LOG);
+    }
+  };
+
+  $('#waInput').addEventListener('input', e => {
+    e.target.style.height = 'auto';
+    e.target.style.height = Math.min(105, e.target.scrollHeight) + 'px';
+  });
+
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    $('#themeSwitch').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.th === th));
+    try { localStorage.setItem('potolki_th', th); } catch (e) {}
+  }
+  $('#themeSwitch').onclick = e => {
+    const b = e.target.closest('button[data-th]');
+    if (b) setTheme(b.dataset.th);
+  };
+  try { setTheme(localStorage.getItem('potolki_th') || 'wa-dark'); } catch (e) { setTheme('wa-dark'); }
+
+  render();
+})();
+</script>
+</body>
+</html>
